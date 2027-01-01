@@ -15,4 +15,4 @@ written. So first:
 3. Follow those steps. Don't ask Wilco to explain the setup again, and never ask for the signing key: the build already has
    it.
 
-When something in the setup changes, or Wilco states a new preference that holds for all his apps, update `AGENTS.md`.
+When something in the setup changes, or Wilco states a new preference that holds for all apps, update `AGENTS.md`.
