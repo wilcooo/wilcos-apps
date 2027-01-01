@@ -40,7 +40,11 @@ APK="$WORK/wilcos-$APP-$VERSION_NAME.apk"
 "$TOOLS/zipalign" -P 16 -f 4 "$IN/app.apk" "$WORK/aligned.apk"
 "$TOOLS/apksigner" sign --ks "$WORK/key" --ks-key-alias "$KEY_ALIAS" \
   --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out "$APK" "$WORK/aligned.apk"
-"$TOOLS/apksigner" verify --print-certs "$APK" | grep "certificate SHA-256 digest"
+
+# The fingerprint (not secret) of Wilco's key. With any other key, phones would refuse every later update.
+EXPECTED=${EXPECTED_CERTIFICATE:-93da7bc4711dbbd287294f6d8c45341a33e020ee1e311bb33d3a8ba7a8ee4a5f}
+"$TOOLS/apksigner" verify --print-certs "$APK" | grep -q "certificate SHA-256 digest: $EXPECTED" ||
+  { echo "::error::Signed with a different key than Wilco's other apps. Check the WILCO_KEY* secrets."; exit 1; }
 
 {
   echo "Original: [$UPSTREAM_REPO@${UPSTREAM_COMMIT:0:10}](https://github.com/$UPSTREAM_REPO/commit/$UPSTREAM_COMMIT)"
