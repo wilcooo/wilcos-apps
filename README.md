@@ -16,7 +16,8 @@ preferences. Claude finds it through the skill in [skills/wilcos-app](skills/wil
 every update.
 
 **When something breaks:** an issue named *Wilco's X needs attention* is opened here. The last release keeps working.
-Ask an agent to fix it.
+Three times a week an AI check-up looks for these issues and fixes them. It only asks me something if a feature can't stay
+the way it was. I can also ask an agent to do it right away.
 
 ## How it works
 
