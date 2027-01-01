@@ -48,7 +48,8 @@ if [ "$STATE" = ok ]; then
   exit 0
 fi
 
-KEY="<!-- $STATE $UPSTREAM $CUSTOM -->"
+# The original changes often, so its version is left out: only a different problem, or a fix that didn't help, is news.
+KEY="<!-- $(printf '%s' "$STATE $CUSTOM $SUMMARY" | sha256sum | cut -c 1-16) -->"
 BODY=$(printf '%s\n\n%s\n\nOriginal `%s`, custom `%s`. [Build log](%s)\n\n%s\n' \
   "$TEXT" "$SUMMARY" "$UPSTREAM_REPO@$UPSTREAM" "$REPO@$CUSTOM" "$RUN_URL" "$KEY")
 
