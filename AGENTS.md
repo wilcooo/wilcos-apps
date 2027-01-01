@@ -85,7 +85,9 @@ the next change. Mention it only if it lasts longer than a week.
 
 ## The regular check-up
 
-A scheduled AI task does this three times a week, without Wilco being there. It should be cheap when nothing is wrong.
+A scheduled AI task does this three times a week, without Wilco being there. It wakes one fixed cloud session, *Wilco's apps
+check-up*, in the environment *Wilco's apps*. Don't archive that session: a task that starts a new session each time can't
+reach the repositories. It should be cheap when nothing is wrong.
 
 1. Look for open issues named *... needs attention* in `wilcos-apps` and `thunderbird-android-custom`, and check that the
    last scheduled *Build* run in both is less than two days old (*Custom build* for Thunderbird). If all is well, stop:
@@ -108,6 +110,8 @@ instructions.
 
 ## Building in a cloud session
 
+- Use the environment *Wilco's apps*. It allows the hosts that the builds need; add a host there if a new app needs one.
+- GitHub reads Actions secrets when a run is queued. After changing a secret, start the run again.
 - The Android SDK isn't installed. Get the command line tools from `dl.google.com`, then use `sdkmanager` for the
   platform, build tools, NDK and CMake that the app needs, and set `ANDROID_HOME`.
 - If Maven Central answers *429 Too Many Requests*, use Google's mirror in a Gradle init script (outside the repository):
